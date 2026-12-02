@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tikrar case study · Faris Mohammed Salah</title>
+  <meta name="description" content="How I built Tikrar, an Android app that schedules Quran revision by spaced repetition: a schedule replayed from history, data that stays on the phone, and Quran data generated and checked against several sources.">
+  <link rel="canonical" href="https://faroosiexe.github.io/tikrar.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Tikrar case study · Faris Mohammed Salah">
+  <meta property="og:description" content="An Android app that schedules Quran revision by spaced repetition, built for a friend.">
+  <meta property="og:url" content="https://faroosiexe.github.io/tikrar.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the case study</a>
+
+  <div class="wrap">
+    <p class="back"><a href="./">← Faris Mohammed Salah</a></p>
+
+    <main id="main">
+      <header class="article-head">
+        <h1>Tikrar</h1>
+        <p class="lead">An Android app that schedules Quran revision by spaced repetition, built for a friend who is memorising it. They add a portion they've learned, and the app reminds them to revise it the next day, then at longer and longer gaps. They use it every day.</p>
+        <table class="facts">
+          <tr><th scope="row">Role</th><td>Solo: product and engineering</td></tr>
+          <tr><th scope="row">When</th><td>Two days in October 2026</td></tr>
+          <tr><th scope="row">Languages</th><td>TypeScript, and JavaScript on Node for the data scripts</td></tr>
+          <tr><th scope="row">Framework</th><td>React Native with Expo, expo-router</td></tr>
+          <tr><th scope="row">On the phone</th><td>SQLite storage (expo-sqlite), expo-notifications, Reanimated and Gesture Handler</td></tr>
+          <tr><th scope="row">Build</th><td>Gradle, an APK signed on my own PC</td></tr>
+          <tr><th scope="row">Testing</th><td>Jest</td></tr>
+          <tr><th scope="row">AI tools</th><td>Claude Code</td></tr>
+          <tr><th scope="row">Status</th><td>Version 1.0.0, in daily use by the friend it was built for. Not on the Play Store</td></tr>
+          <tr><th scope="row">Code</th><td>The review schedule is public: <a href="https://github.com/Faroosiexe/tikrar-schedule">github.com/Faroosiexe/tikrar-schedule</a>. The rest of the app is private</td></tr>
+        </table>
+      </header>
+
+      <h2>The problem</h2>
+      <p>A friend memorising the Quran wanted to revise each passage the day after learning it, then at growing gaps, which is how spaced repetition works. Done by hand, that means keeping a due date for every passage and working out the next one after each revision.</p>
+      <p>Two things made it harder than a reminder app. The data had to be exact: a wrong page number sends them to the wrong place in their mushaf, and a wrong vowel mark could be memorised wrong. And it's for one person, so it should ask nothing of them: no account, no server, no internet.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>Today:</strong> the portions due, each rated Solid or Shaky after revising, with an undo.</li>
+        <li><strong>Adding a portion:</strong> any range of ayahs, even one that spans several surahs, picked with a surah search.</li>
+        <li><strong>Mushaf pages:</strong> a portion opens its own pages, set line by line like the friend's printed copy, with the ayahs outside the portion faded.</li>
+        <li><strong>A daily reminder</strong> at a time they choose, 20:00 by default.</li>
+        <li><strong>Arabic and English,</strong> following the phone's language, with Arabic-Indic digits and Arabic plural forms.</li>
+        <li><strong>Backup</strong> as a file they export and import, and an About page with every source's credit and licence.</li>
+      </ul>
+
+      <h2>Where the Quran data comes from</h2>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 340" role="img" aria-labelledby="tikrar-diagram-title">
+          <title id="tikrar-diagram-title">Three downloaded sources, kept byte for byte, feed generator scripts. The scripts write the generated data that ships in the app. Tests regenerate that data and compare it with the committed copy, and check it against two more sources that are used only for checking.</title>
+          <defs>
+            <marker id="tikrar-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arrowhead" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+          </defs>
+
+          <rect class="node" x="20" y="20" width="220" height="52" rx="6"/>
+          <text class="label" x="130" y="42" text-anchor="middle">Tanzil metadata</text>
+          <text class="sub" x="130" y="60" text-anchor="middle">surahs and ayah counts</text>
+
+          <rect class="node" x="20" y="88" width="220" height="52" rx="6"/>
+          <text class="label" x="130" y="110" text-anchor="middle">1441H line data</text>
+          <text class="sub" x="130" y="128" text-anchor="middle">which words are on which line</text>
+
+          <rect class="node" x="20" y="156" width="220" height="52" rx="6"/>
+          <text class="label" x="130" y="178" text-anchor="middle">King Fahd Complex package</text>
+          <text class="sub" x="130" y="196" text-anchor="middle">the text and the Hafs font</text>
+
+          <rect class="node" x="20" y="262" width="220" height="52" rx="6"/>
+          <text class="label" x="130" y="284" text-anchor="middle">Second sources</text>
+          <text class="sub" x="130" y="302" text-anchor="middle">used only by the tests</text>
+
+          <rect class="node" x="300" y="80" width="170" height="88" rx="6"/>
+          <text class="label" x="385" y="116" text-anchor="middle">Generator scripts</text>
+          <text class="sub" x="385" y="136" text-anchor="middle">stop on any difference</text>
+          <text class="sub" x="385" y="152" text-anchor="middle">they can't explain</text>
+
+          <rect class="node key" x="540" y="80" width="200" height="88" rx="6"/>
+          <text class="label" x="640" y="112" text-anchor="middle">Generated data</text>
+          <text class="sub" x="640" y="132" text-anchor="middle">604 pages, 6,236 ayahs</text>
+          <text class="sub" x="640" y="150" text-anchor="middle">never edited by hand</text>
+
+          <rect class="node" x="540" y="230" width="200" height="88" rx="6"/>
+          <text class="label" x="640" y="262" text-anchor="middle">Tests</text>
+          <text class="sub" x="640" y="282" text-anchor="middle">regenerate and compare</text>
+          <text class="sub" x="640" y="300" text-anchor="middle">check every ayah twice</text>
+
+          <path class="edge" d="M240 46 L298 100" marker-end="url(#tikrar-arrow)"/>
+          <path class="edge" d="M240 114 L298 122" marker-end="url(#tikrar-arrow)"/>
+          <path class="edge" d="M240 182 L298 146" marker-end="url(#tikrar-arrow)"/>
+          <path class="edge" d="M470 124 L538 124" marker-end="url(#tikrar-arrow)"/>
+          <path class="edge" d="M640 168 L640 228" marker-end="url(#tikrar-arrow)"/>
+          <path class="edge" d="M240 288 L538 274" marker-end="url(#tikrar-arrow)"/>
+        </svg>
+        <figcaption>The sources are kept unchanged in the repo. A fix goes into a script, and the data is generated again.</figcaption>
+      </figure>
+
+      <h2>Key decisions</h2>
+
+      <h3>1. A fixed ladder, where Shaky starts over</h3>
+      <p><span class="decision-label">The call.</span> The gaps are 1, 3, 7, 14, 30 and 60 days. Solid moves a portion up a step, and 60 days repeats from then on. Shaky sends it back to the first step. The gap counts from the day the revision actually happened, so revising late isn't punished, and a missed revision stays due until it's done.</p>
+      <p><span class="decision-label">Why.</span> I weighed two other schedules. A single Done button is simpler, but a portion the friend has half forgotten keeps getting longer gaps. An adaptive schedule in the style of SM-2, with four ratings and a per-portion ease factor, is the most refined, but the friend couldn't predict when a passage would come back. The ladder is easy to explain and still reacts to a weak revision.</p>
+      <p><span class="decision-label">How it's built.</span> The step and the due date are never stored. They're worked out by replaying the portion's review history through the rules, so they can't drift from it, and the backup file carries the whole history. The rules are pure functions in one module, with a test for each, including month ends, year ends and 29 February. Days are plain calendar dates with no time of day, and the tests run in Dubai's time zone, four hours ahead of UTC, so a date bug that only shows up east of UTC fails them. This module is <a href="https://github.com/Faroosiexe/tikrar-schedule">public on GitHub</a>, with its tests.</p>
+
+      <h3>2. Everything stays on the phone</h3>
+      <p><span class="decision-label">The call.</span> No server, no account and no analytics, and the app has no permission to use the internet. Data lives in on-device storage. Backup is a file the friend shares out and opens back in, and importing refuses a file that's malformed or has duplicate entries.</p>
+      <p><span class="decision-label">Delivery.</span> The app is an APK I build and sign on my own PC, sent straight to the friend. A Play Store listing, with its fee and review, would be overkill for one person. The signing key is kept outside the repo, because losing it would mean the friend couldn't update without uninstalling, and uninstalling deletes their data unless they've exported it first.</p>
+      <p><span class="decision-label">What it caught.</span> The first release build asked for 24 Android permissions when the app uses 3. The notification and app-info libraries had brought in Firebase push, an install-referrer service and 16 permissions for launcher badges. I read the libraries' code to check the app doesn't use any of it, blocked 20, and rebuilt. The 1.0.0 APK asks for notifications, starting after a reboot and vibration, plus one permission Android defines for the app's own use.</p>
+
+      <h3>3. The Quran data is generated and checked</h3>
+      <p>The app uses the Hafs reading and the Madani mushaf of 604 pages: 114 surahs and 6,236 ayahs. I asked which reading first, because Sudan's own tradition, ad-Duri 'an Abi 'Amr, numbers the ayahs differently.</p>
+      <p>The data comes from downloaded sources kept byte for byte, and scripts convert them. A test regenerates the data and compares it with the committed file, so a hand edit or one changed byte in a source fails it. Four surah names had a misplaced hamza in the source; the fix is in the generator, where it's applied every time.</p>
+      <p><span class="decision-label">The page numbers were wrong for the friend's copy.</span> Their mushaf is the 1441H print, and the first page data dates from 2010. Comparing all 6,236 ayahs with a data set for the 1441H print, 25 pages started at a different ayah, 56 ayahs in all. An earlier check of six pages against the friend's copy had passed only because none of the six was among them. I switched the page data to the 1441H set, and the King Fahd Complex's own data agrees with it on every ayah.</p>
+
+      <h3>4. Mushaf pages laid out like the friend's print</h3>
+      <p><span class="decision-label">The sources.</span> Showing the pages meant finding a layout the app was allowed to bundle. One provider's terms allowed bundling its fonts, but its line layout could only be kept offline through a sync service that needs an account, the internet and a sync every week, which would undo decision 2. An open font project's own text breaks its lines differently from the print, by another project's count. So the pages use the King Fahd Complex's own Hafs font, whose licence allows free use and distribution unchanged, its text, and an MIT-licensed data set saying which words fall on which line of the 1441H print. Each of the 604 pages has the print's 15 lines with the same words on each line, though not the print's exact letter shapes and spacing.</p>
+      <p><span class="decision-label">The checks.</span> The text and the line data disagreed on the word count in 215 ayahs. Three rules explain all of them: the ۞ quarter mark, the 15 prostration marks, and one ayah written as one word in one source and two in the other. The generator stops on any other difference. The Complex also publishes a Word file of the pages; all 9,046 of its lines match the generated pages except two line breaks, and the friend's copy has them the way the app does. The text was compared with a second source letter by letter and vowel mark by vowel mark: every ayah agrees except one ayah and three words the two sources write differently.</p>
+      <p><span class="decision-label">The screen.</span> The font is sized so the widest line of the portion's pages fits the screen. Pages turn right to left whatever the phone's language, and only the page on screen and its neighbours are drawn.</p>
+
+      <h2>Working with AI coding agents</h2>
+      <p>I built Tikrar with Claude Code, using the same rules as on Qalam:</p>
+      <ul>
+        <li><strong>Every test is proved to fail.</strong> Before a test counts, the code it guards is broken on purpose and that exact test has to fail. For the page generator, that meant 15 deliberately broken copies of the sources, each stopped with its own reason.</li>
+        <li><strong>Test data goes through the app's own functions,</strong> such as adding a portion and recording a review, so a test can't pass on data the app could never produce.</li>
+        <li><strong>Decisions are written down first.</strong> Five decision records cover the stack, the schedule, the data, the reminders and backup, and the pages, each with the options turned down. A change to a schedule rule changes its record in the same commit.</li>
+      </ul>
+
+      <h2>Where it stands</h2>
+      <p>Version 1.0.0 is on my friend's phone, and they use it every day. It's a signed 50 MB APK with the font and all 604 pages inside, built with every test passing. Before the build I ran it in Expo Go on my own phone, and the pages I'd listed for checking matched the friend's printed copy.</p>
+      <p>The Complex's text doesn't state a licence of its own. That's fine for a private build for one person, but a public release would need the Complex's permission first.</p>
+      <table class="numbers">
+        <tr><td>28</td><td>commits, over 2 days</td></tr>
+        <tr><td>111</td><td>tests</td></tr>
+        <tr><td>5</td><td>written decision records</td></tr>
+        <tr><td>4,600</td><td>lines of TypeScript and scripts, tests included, generated data not</td></tr>
+        <tr><td>6,236</td><td>ayahs checked against a second source</td></tr>
+      </table>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="pager" aria-label="More projects">
+        <a href="./">← All projects</a>
+        <a href="qalam.html">Next: Qalam</a>
+      </nav>
+      <p>© 2026 Faris Mohammed Salah</p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Faris Mohammed Salah · Product engineer</title>
+  <meta name="description" content="Product engineer in Dubai, working in TypeScript, Python and SQL. I decide what's worth building, then build it end to end: an Arabic-first marketplace, a spreadsheet app with owner control, a video clipping pipeline and a Quran revision app.">
+  <link rel="canonical" href="https://faroosiexe.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Faris Mohammed Salah · Product engineer">
+  <meta property="og:description" content="I decide what's worth building, then build it end to end.">
+  <meta property="og:url" content="https://faroosiexe.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the projects</a>
+
+  <div class="wrap">
+    <header class="intro">
+      <h1>Faris Mohammed Salah</h1>
+      <p class="role">Product engineer · Dubai, UAE</p>
+      <p>I decide what's worth building, then build it end to end, from the database to the screens people use. I build with AI coding tools, mainly Claude Code, and every project below has automated tests that check what the AI writes. Qalam runs 18 checks on every change.</p>
+      <p>Computer Science graduate (2025), two-time startup co-founder, native in Arabic and English. I'm looking for a product engineer role.</p>
+      <ul class="links">
+        <li><a href="mailto:farismohammedsalah@gmail.com">farismohammedsalah@gmail.com</a></li>
+        <li><a href="https://github.com/Faroosiexe">GitHub</a></li>
+      </ul>
+    </header>
+
+    <main id="main">
+      <h2 id="stack">What I build with</h2>
+      <table class="skills">
+        <tr><th scope="row">Languages</th><td>TypeScript, JavaScript, Python, SQL, C++</td></tr>
+        <tr><th scope="row">Frameworks</th><td>Next.js, React, React Native with Expo, NestJS, Tailwind CSS</td></tr>
+        <tr><th scope="row">Backend and data</th><td>Supabase: Postgres with row-level security and database functions, Edge Functions on Deno, pg_cron. SQLite on the phone</td></tr>
+        <tr><th scope="row">Infrastructure</th><td>Docker, AWS, Cloudflare, Cloudflare Workers, GitHub Actions</td></tr>
+        <tr><th scope="row">Testing</th><td>Vitest, Jest, Playwright, pgTAP, pytest</td></tr>
+        <tr><th scope="row">AI and media</th><td>Claude Code, faster-whisper on CUDA, ffmpeg</td></tr>
+      </table>
+
+      <h2 id="work">Projects</h2>
+
+      <section class="project">
+        <h3><a href="qalam.html">Qalam</a></h3>
+        <p class="meta">Co-founder and the only engineer, June 2026 to now. Pre-launch, open to staff only.</p>
+        <p class="stack"><strong>Stack:</strong> TypeScript, SQL, Next.js, React, Tailwind CSS, Supabase (Postgres, Edge Functions), Docker, Playwright, AWS, Cloudflare, GitHub Actions</p>
+        <p>An Arabic-first online marketplace for the Sudanese community in the UAE.</p>
+        <ul>
+          <li>A checkout that can't place the same order twice, or sell the last item to two buyers at once.</li>
+          <li>Access rules enforced inside the database, with over 1,000 database test assertions.</li>
+          <li>18 automated checks on every change, including a real browser placing a cash order at phone size, in Arabic and in English.</li>
+        </ul>
+        <p class="meta"><a href="qalam.html">Read the case study</a>. Code is private; I can walk you through it.</p>
+      </section>
+
+      <section class="project">
+        <h3><a href="sijil.html">Sijil</a></h3>
+        <p class="meta">Solo, November 2026 to now. A live demo on made-up data.</p>
+        <p class="stack"><strong>Stack:</strong> TypeScript, SQL, Next.js, React, Supabase (Postgres, row-level security, pg_cron), Docker, Web Workers, Cloudflare Workers, Vitest, pgTAP</p>
+        <p>A spreadsheet app where whoever makes the sheet stays in control: people see only the tabs they're given, and their edits can wait in a draft for the owner's OK.</p>
+        <ul>
+          <li>Access rules live in Postgres. A tab you aren't given is never sent to your browser, and every rule is tested with a second user's real sign-in.</li>
+          <li>Formatting 20,000 cells took 65 seconds in the first build. It now takes 2 seconds at most.</li>
+        </ul>
+        <p class="meta"><a href="sijil.html">Read the case study</a> or <a href="https://sijil.faris-50b9a8.workers.dev" rel="noopener">try the demo</a> with any Google account. Code is private.</p>
+      </section>
+
+      <section class="project">
+        <h3><a href="clip-pipeline.html">Clip Pipeline</a></h3>
+        <p class="meta">Solo, two weeks in November 2026. Runs end to end; nothing posted yet.</p>
+        <p class="stack"><strong>Stack:</strong> Python, faster-whisper on CUDA, ffmpeg, yt-dlp, Pillow, Kokoro text-to-speech, pytest, Claude Code</p>
+        <p>A tool that runs on a laptop and turns long videos into captioned vertical clips for TikTok and YouTube Shorts. A person approves every clip before it goes anywhere.</p>
+        <ul>
+          <li>An LLM picks the moments and writes the hooks, and code checks every pick against the campaign's rules before anything is rendered.</li>
+          <li>A 27-minute video transcribed in 40 seconds on a laptop GPU.</li>
+          <li>It only downloads from channels the campaign lists, and it has no code that posts anywhere.</li>
+        </ul>
+        <p class="meta"><a href="clip-pipeline.html">Read the case study</a>. Code is private.</p>
+      </section>
+
+      <section class="project">
+        <h3><a href="tikrar.html">Tikrar</a></h3>
+        <p class="meta">Solo, two days in October 2026. The friend it was built for uses it every day.</p>
+        <p class="stack"><strong>Stack:</strong> TypeScript, JavaScript on Node for the data scripts, React Native with Expo, expo-router, SQLite, Reanimated, Jest</p>
+        <p>An Android app that schedules Quran revision by spaced repetition, built for a friend who is memorising it.</p>
+        <ul>
+          <li>Everything stays on the phone: no server, no account, and no permission to use the internet. Backup is a file the user exports.</li>
+          <li>The Quran data is generated from its sources and never edited by hand. Comparing every ayah with data for the friend's 1441H print showed 25 pages starting at the wrong ayah, so I switched to that data.</li>
+        </ul>
+        <p class="meta"><a href="tikrar.html">Read the case study</a> or <a href="https://github.com/Faroosiexe/tikrar-schedule">read the schedule code</a> on GitHub. The rest of the app is private.</p>
+      </section>
+
+      <h2>How I work</h2>
+      <ul>
+        <li>I write big decisions down before the code starts, along with the options I turned down.</li>
+        <li>When something can be checked automatically, it gets a test or a CI step.</li>
+        <li>The numbers on these pages come from each project's repo, and each page says what isn't built or launched yet.</li>
+      </ul>
+
+      <h2>Education</h2>
+      <ul>
+        <li>BSc (Honours) Computer Science, University of Medical Sciences and Technology, Sudan, 2025</li>
+        <li>Certified Scrum Product Owner, Scrum Alliance</li>
+      </ul>
+    </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Faris Mohammed Salah. Last updated December 2026.</p>
+      <p>Plain HTML and CSS on GitHub Pages. <a href="https://github.com/Faroosiexe/faroosiexe.github.io">Source</a></p>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qalam case study · Faris Mohammed Salah</title>
+  <meta name="description" content="How I built Qalam, an Arabic-first marketplace for the Sudanese community in the UAE: the main product and engineering decisions, and how I check AI-written code.">
+  <link rel="canonical" href="https://faroosiexe.github.io/qalam.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Qalam case study · Faris Mohammed Salah">
+  <meta property="og:description" content="An Arabic-first marketplace, built solo: the main decisions and what they cost.">
+  <meta property="og:url" content="https://faroosiexe.github.io/qalam.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to the case study</a>
+
+  <div class="wrap">
+    <p class="back"><a href="./">← Faris Mohammed Salah</a></p>
+
+    <main id="main">
+      <header class="article-head">
+        <h1>Qalam</h1>
+        <p class="lead">An Arabic-first online marketplace for the Sudanese community in the UAE. I'm its co-founder and only engineer, and I've built it from the product decisions down to the database.</p>
+        <table class="facts">
+          <tr><th scope="row">Role</th><td>Co-founder, product and engineering. The only engineer</td></tr>
+          <tr><th scope="row">When</th><td>June 2026 to now</td></tr>
+          <tr><th scope="row">Languages</th><td>TypeScript, SQL</td></tr>
+          <tr><th scope="row">Frameworks</th><td>Next.js and React, Tailwind CSS. The first backend was NestJS</td></tr>
+          <tr><th scope="row">Backend</th><td>Supabase: Postgres with row-level security, checkout and payments as database functions, Edge Functions on Deno</td></tr>
+          <tr><th scope="row">Infrastructure</th><td>Docker, AWS, Cloudflare, GitHub Actions. The storefront is packaged as a container, and local development and CI run the Supabase stack in Docker</td></tr>
+          <tr><th scope="row">Testing</th><td>Vitest, pgTAP, Playwright</td></tr>
+          <tr><th scope="row">AI tools</th><td>Claude Code</td></tr>
+          <tr><th scope="row">Status</th><td>Pre-launch. The storefront and admin console are built and running, open to staff only</td></tr>
+        </table>
+      </header>
+
+      <figure class="shot phones">
+        <div class="phones-row">
+          <a href="images/qalam-home.webp"><img src="images/qalam-home.webp" width="780" height="1688" alt="Qalam's home page in Arabic on a phone: a row of bedcover sets and a row of women's toubs, each at 150 AED, with colour swatches under each bedcover."></a>
+          <a href="images/qalam-product.webp"><img src="images/qalam-product.webp" width="780" height="1688" alt="A Qalam product page in Arabic: a purple Kashmiri double bedcover set at 150.00 AED, two colour options, marked in stock, with an Add to cart button and a quantity picker."></a>
+        </div>
+        <figcaption>The storefront in Arabic at phone size, from a local copy running the real catalog: the home page and a product page. Tap either to see it full size.</figcaption>
+      </figure>
+
+      <h2>The problem</h2>
+      <p>Many Sudanese families in the UAE run small home businesses: traditional food, textiles, handmade goods. The big marketplaces don't fit them. Their category trees have no place for these products, they expect couriers and delivery promises a home kitchen can't make, and they're built around card payment when this community mostly pays cash on delivery.</p>
+      <p>Qalam doesn't ask these makers to become online sellers. Qalam is the single seller the buyer deals with. We list and price the goods, take the order, deliver it with our own couriers, collect the cash and pay the maker for each item. The buyer never sees the supplier.</p>
+      <p>That model shapes the software. One business owns the catalog, the prices and the money, so most of the hard rules (who can see a cost price, when an order can change, what a checkout charges) are Qalam's own, and they have to hold every time.</p>
+
+      <h2>What I built</h2>
+      <ul>
+        <li><strong>The storefront</strong> in Arabic and English, built phone-first: browse, cart, sign-in, cash-on-delivery checkout, order tracking, sale prices, per-emirate delivery fees.</li>
+        <li><strong>The admin console</strong> for staff: catalog, orders, couriers, promotions, reviews, suppliers.</li>
+        <li><strong>A supplier section</strong> where a maker sees only their own order lines.</li>
+        <li><strong>The backend</strong> in Supabase: 77 database migrations, the checkout and payment logic as database functions, and access rules enforced inside Postgres.</li>
+      </ul>
+
+      <h2>How it fits together</h2>
+      <figure class="diagram">
+        <svg viewBox="0 0 760 380" role="img" aria-labelledby="qalam-diagram-title">
+          <title id="qalam-diagram-title">Buyers and suppliers use the storefront; staff pass an identity check at the edge to reach the separate admin console. Both apps talk to Supabase Postgres, which enforces the access rules and runs checkout. A payment webhook writes into the database, and a queue with scheduled jobs sends email.</title>
+          <defs>
+            <marker id="qalam-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arrowhead" d="M0 0 L10 5 L0 10 z"/>
+            </marker>
+          </defs>
+
+          <rect class="node" x="20" y="40" width="140" height="44" rx="6"/>
+          <text class="label" x="90" y="67" text-anchor="middle">Buyer on a phone</text>
+
+          <rect class="node" x="20" y="120" width="140" height="44" rx="6"/>
+          <text class="label" x="90" y="147" text-anchor="middle">Supplier</text>
+
+          <rect class="node" x="20" y="250" width="140" height="44" rx="6"/>
+          <text class="label" x="90" y="277" text-anchor="middle">Qalam staff</text>
+
+          <rect class="node" x="210" y="62" width="200" height="80" rx="6"/>
+          <text class="label" x="310" y="96" text-anchor="middle">Storefront</text>
+          <text class="sub" x="310" y="116" text-anchor="middle">Next.js, Arabic and English</text>
+
+          <rect class="node" x="210" y="230" width="200" height="44" rx="6"/>
+          <text class="label" x="310" y="257" text-anchor="middle">Identity check at the edge</text>
+
+          <rect class="node" x="210" y="304" width="200" height="56" rx="6"/>
+          <text class="label" x="310" y="328" text-anchor="middle">Admin console</text>
+          <text class="sub" x="310" y="346" text-anchor="middle">separate app and host</text>
+
+          <rect class="node" x="480" y="20" width="260" height="56" rx="6"/>
+          <text class="label" x="610" y="44" text-anchor="middle">Payment webhook</text>
+          <text class="sub" x="610" y="62" text-anchor="middle">card payments not live yet</text>
+
+          <rect class="node key" x="480" y="110" width="260" height="120" rx="6"/>
+          <text class="label" x="610" y="150" text-anchor="middle">Supabase Postgres</text>
+          <text class="sub" x="610" y="172" text-anchor="middle">row-level security</text>
+          <text class="sub" x="610" y="190" text-anchor="middle">checkout as a database function</text>
+          <text class="sub" x="610" y="208" text-anchor="middle">money in whole fils</text>
+
+          <rect class="node" x="480" y="270" width="260" height="56" rx="6"/>
+          <text class="label" x="610" y="294" text-anchor="middle">Queue and scheduled jobs</text>
+          <text class="sub" x="610" y="312" text-anchor="middle">email: sign-in codes, order updates</text>
+
+          <path class="edge" d="M160 62 L208 88" marker-end="url(#qalam-arrow)"/>
+          <path class="edge" d="M160 142 L208 118" marker-end="url(#qalam-arrow)"/>
+          <path class="edge" d="M160 272 L208 254" marker-end="url(#qalam-arrow)"/>
+          <path class="edge" d="M310 274 L310 302" marker-end="url(#qalam-arrow)"/>
+          <path class="edge" d="M410 102 L478 148" marker-end="url(#qalam-arrow)"/>
+          <path class="edge" d="M410 332 L478 202" marker-end="url(#qalam-arrow)"/>
+          <path class="edge" d="M610 76 L610 108" marker-end="url(#qalam-arrow)"/>
+          <path class="edge" d="M610 230 L610 268" marker-end="url(#qalam-arrow)"/>
+        </svg>
+        <figcaption>Every request passes through the database, so that's where the rules live.</figcaption>
+      </figure>
+      <p>Access is decided in the database. A buyer whose browser skips the app's checks still can't read another buyer's order or see what Qalam pays a supplier, because Postgres refuses the query.</p>
+
+      <h2>Key decisions</h2>
+
+      <h3>1. Sign in with an emailed code, and ask for the phone only at checkout</h3>
+      <p><span class="decision-label">The call.</span> No passwords. A buyer types their email and gets a one-time code. The phone number is asked for once, at their first checkout, because that's where cash on delivery actually needs it.</p>
+      <p><span class="decision-label">Why.</span> A sign-in code by email costs about AED 0.0004. By SMS it's AED 0.09 or more, plus UAE sender-ID fees, so email is roughly 200 times cheaper. Without passwords there's no reset flow to build or secure. Asking for the phone only at checkout keeps sign-up to one field, and a buyer's phone is checked once, at their first order.</p>
+      <p><span class="decision-label">The cost.</span> Email becomes the only way in. An undelivered code is a buyer locked out with no fallback, so email deliverability became a launch requirement.</p>
+
+      <h3>2. When texts couldn't be sent, confirm cash orders by phone call</h3>
+      <p><span class="decision-label">What happened.</span> Checkout required a verified phone. Then the UAE regulator paused new SMS sender-ID registrations "until further notice", and with no texts reaching UAE numbers, nobody could finish a checkout.</p>
+      <p><span class="decision-label">The call.</span> Rather than wait for a date nobody could give, I built a "call to confirm" mode: a cash order waits on a list in the admin console, someone at Qalam calls the buyer, and the order goes ahead once they confirm. An order nobody confirms is cancelled after 48 hours, and a buyer can have at most two waiting at once, so fake orders can't pile up.</p>
+      <p><span class="decision-label">The way back.</span> The phone checks weren't deleted. They're still in the code and still tested, and they come back by changing one setting once SMS works.</p>
+
+      <h3>3. Move the backend to Supabase and put the rules in the database</h3>
+      <p><span class="decision-label">The call.</span> The first backend was a NestJS server: 9 modules, 55 routes, 173 tests. On a senior engineer's recommendation, I decided that at this stage a managed platform was worth more than a server of our own to run, and moved the backend to Supabase in two days. Row-level security replaced the server's guards, and checkout and the payment webhook became Postgres functions.</p>
+      <p><span class="decision-label">The cost.</span> Most of the old tests and the clean module boundaries went with it. I rebuilt the tests where the rules are now enforced, in the database. There are now 57 pgTAP test files with over 1,000 assertions covering access rules, checkout and order states.</p>
+
+      <h3>4. A checkout that can't double-order or oversell</h3>
+      <p>Checkout runs as one database transaction, with three guarantees:</p>
+      <ul>
+        <li><strong>A retry can't make a second order.</strong> Each checkout attempt carries a key, and Postgres keeps one row per buyer and key. A repeat returns the original order, and a repeat that arrives while the first is still running is told the first one is still in progress.</li>
+        <li><strong>Two buyers can't both get the last item.</strong> Each product variant is locked while its stock is checked and reduced. Every checkout takes its locks in the same order, so two checkouts running at once can't deadlock.</li>
+        <li><strong>An order can't change after purchase.</strong> Order lines can be read but never updated, and the database's permissions enforce that. Money is stored as whole fils (1/100 of a dirham), never as decimals.</li>
+      </ul>
+
+      <h3>5. Take the admin console off the public site</h3>
+      <p><span class="decision-label">What happened.</span> I typed <code>/admin</code> after the storefront's address and the back-office loaded. No data was exposed: I probed the sensitive tables and the database refused every query. But the console's code, with its routes, table names and the shape of every edit, was being served to anyone who asked.</p>
+      <p><span class="decision-label">The call.</span> The console became its own app on its own host, behind an identity check at the network edge. A CI check builds the storefront and fails if any admin code turns up in it, so the admin code can't slip back in by accident.</p>
+
+      <h2>Working with AI coding agents</h2>
+      <p>I build Qalam with AI coding agents. They write a lot of the code, so the system is set up to catch them when they're wrong:</p>
+      <ul>
+        <li><strong>Every change runs 18 automated checks,</strong> among them types, unit tests, lint, the database tests, Edge Function tests over real HTTP, dead code, admin code leaking into the storefront, unsafe HTML, and unbounded database reads. One check runs a real browser at phone size, in Arabic and in English, from the home page to a placed cash order, and fails on any button smaller than 44 pixels.</li>
+        <li><strong>Claims about the code are tested.</strong> In an audit I found a comment saying a worker was protected from running twice, sitting on code that protected nothing. Git showed the comment and the code arrived in the same commit: the agent had described something it never wrote. Since then, counts and claims about the code live in scripts and tests rather than in documents, and one check fails if a declared check isn't actually running.</li>
+        <li><strong>I found a bug in my own code.</strong> The payment webhook ignored a repeated "paid" event but not a repeated "failed" one. A duplicate failure would have put the stock back twice. I fixed it so any finished payment ignores repeats, added a test that sends the same failure twice, and made it a rule that idempotency covers every payment outcome, failures included.</li>
+      </ul>
+
+      <h2>Where it stands</h2>
+      <p>Qalam is pre-launch. The storefront, admin console and supplier section are built, tested and running for staff only. Card payment has its webhook adapter but isn't live, and cash on delivery is the launch payment. Not built yet: the mobile apps (only scaffolded so far), returns after delivery, VAT invoices and supplier payout calculations.</p>
+      <table class="numbers">
+        <tr><td>459</td><td>commits, on 74 different days</td></tr>
+        <tr><td>77</td><td>database migrations</td></tr>
+        <tr><td>57</td><td>database test files, with over 1,000 assertions</td></tr>
+        <tr><td>18</td><td>automated checks on every change</td></tr>
+        <tr><td>42</td><td>written decision records, 33 still in force and 9 replaced by later ones</td></tr>
+      </table>
+    </main>
+
+    <footer class="site-footer">
+      <nav class="pager" aria-label="More projects">
+        <a href="./">← All projects</a>
+        <a href="sijil.html">Next: Sijil</a>
+      </nav>
+      <p>© 2026 Faris Mohammed Salah</p>
+    </footer>
+  </div>
+</body>
+</html>
