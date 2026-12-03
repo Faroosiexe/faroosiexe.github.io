@@ -49,7 +49,7 @@
         <p class="stack"><strong>Stack:</strong> TypeScript, SQL, Next.js, React, Tailwind CSS, Supabase (Postgres, Edge Functions), Docker, Playwright, AWS, Cloudflare, GitHub Actions</p>
         <ul>
           <li>An idempotent checkout: a retry can't create a second order, and row locks stop two buyers getting the last item.</li>
-          <li>Access rules enforced in Postgres with row-level security, and over 1,000 pgTAP assertions on the database.</li>
+          <li>Access rules enforced in Postgres with row-level security, tested in the database along with checkout and order states.</li>
           <li>18 CI checks on every change, among them one that fails if admin code reaches the storefront, and a Playwright run that places a cash order at phone size, in Arabic and in English.</li>
         </ul>
         <p class="meta">Pre-launch, open to staff only. <a href="qalam.html">Read the case study</a>. Code is private; I can walk you through it.</p>

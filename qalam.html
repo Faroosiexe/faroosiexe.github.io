@@ -54,7 +54,7 @@
         <li><strong>The storefront</strong> in Arabic and English, built phone-first: browse, cart, sign-in, cash-on-delivery checkout, order tracking, sale prices, per-emirate delivery fees.</li>
         <li><strong>The admin console</strong> for staff: catalogue, orders, couriers, promotions, reviews, suppliers.</li>
         <li><strong>A supplier section</strong> where a maker sees only their own order lines.</li>
-        <li><strong>The backend</strong> in Supabase: 77 database migrations, the checkout and payment logic as database functions, and access rules enforced inside Postgres.</li>
+        <li><strong>The backend</strong> in Supabase: the checkout and payment logic as database functions, and access rules enforced inside Postgres.</li>
       </ul>
 
       <h2>How it works</h2>
@@ -153,11 +153,9 @@
       <h2>Where it stands</h2>
       <p>Qalam is pre-launch. The storefront, admin console and supplier section are built, tested and running for staff only. Card payment has its webhook adapter but isn't live, and cash on delivery is the launch payment. Not built yet: the mobile apps (only scaffolded so far), returns after delivery, VAT invoices and supplier payout calculations.</p>
       <table class="numbers">
-        <tr><td>459</td><td>commits, on 74 different days</td></tr>
-        <tr><td>77</td><td>database migrations</td></tr>
-        <tr><td>57</td><td>database test files, with over 1,000 assertions</td></tr>
+        <tr><td>~200×</td><td>cheaper sign-in codes by email than by SMS</td></tr>
+        <tr><td>2 days</td><td>to move the backend from NestJS to Supabase</td></tr>
         <tr><td>18</td><td>CI checks on every change</td></tr>
-        <tr><td>42</td><td>written decision records, 33 still in force and 9 replaced by later ones</td></tr>
       </table>
     </main>
 

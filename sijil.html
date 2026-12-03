@@ -55,7 +55,7 @@
       <p>The people I showed the demo to were office workers at several companies, and they'd judge it against Sheets and Excel. So I listed what "works like Sheets" means in tiers and built the editing basics first: ranges, copy and paste, fill, undo, sorting, filtering, freezing, find and replace, and downloads.</p>
 
       <h3>Requirements before code</h3>
-      <p>Nothing gets built until it's a requirement in the product document that I've signed off. Facts about customers in that document are labelled <em>Seen</em>, <em>Pitched</em> or <em>Open</em>, so a guess can't pass for something a customer said. Big technical choices get a written decision record first, with the options I turned down. There are 18 so far.</p>
+      <p>Nothing gets built until it's a requirement in the product document that I've signed off. Facts about customers in that document are labelled <em>Seen</em>, <em>Pitched</em> or <em>Open</em>, so a guess can't pass for something a customer said. Big technical choices get a written decision record first, with the options I turned down.</p>
 
       <h3>Launching as a free demo</h3>
       <p>The first launch is a demo anyone can try with sample data. That lets people judge the idea before there's a price on it, and it meant the privacy page and terms had to be written before it opened. They're drafted for an adviser to check.</p>
@@ -135,12 +135,9 @@
       <h2>Where it stands</h2>
       <p>The demo is online and free to try with any Google account, on sample data. Export to Google Sheets is limited to test users until the Google app is published. Sharing by link is being built now. It isn't launched as a paid product, and I don't yet know what a team would pay for it. Finding that out is the next step.</p>
       <table class="numbers">
-        <tr><td>105</td><td>commits, on 15 different days</td></tr>
-        <tr><td>18</td><td>written decision records</td></tr>
-        <tr><td>880+</td><td>database test assertions</td></tr>
-        <tr><td>500+</td><td>unit tests</td></tr>
-        <tr><td>41</td><td>API tests</td></tr>
-        <tr><td>15</td><td>performance tests</td></tr>
+        <tr><td>65 → 2</td><td>seconds to format 20,000 cells, before and after the rewrite</td></tr>
+        <tr><td>54 → 0.9</td><td>seconds for one import step on a 20,000-cell column</td></tr>
+        <tr><td>0</td><td>rows left with your ID or email after you delete your account, checked by a test that scans every table</td></tr>
       </table>
     </main>
 

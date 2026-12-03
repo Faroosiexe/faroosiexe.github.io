@@ -117,11 +117,11 @@
       <h3>3. The Quran data is generated and checked</h3>
       <p>The app uses the Hafs reading and the Madani mushaf of 604 pages: 114 surahs and 6,236 ayahs. I asked which reading first, because Sudan's own tradition, ad-Duri 'an Abi 'Amr, numbers the ayahs differently.</p>
       <p>The data comes from downloaded sources kept byte for byte, and scripts convert them. A test regenerates the data and compares it with the committed file, so a hand edit or one changed byte in a source fails it. Four surah names had a misplaced hamza in the source; the fix is in the generator, where it's applied every time.</p>
-      <p><span class="decision-label">What it caught.</span> The page numbers were wrong for my friend's copy. Their mushaf is the 1441H print, and the first page data dates from 2010. Comparing all 6,236 ayahs with a data set for the 1441H print, 25 pages started at a different ayah, 56 ayahs in all. An earlier check of six pages against their copy had passed only because none of the six was among them. I switched the page data to the 1441H set, and the King Fahd Complex's own data agrees with it on every ayah.</p>
+      <p><span class="decision-label">What it caught.</span> The page numbers were wrong for my friend's copy. Their mushaf is the 1441H print, and the first page data dates from 2010. Comparing all 6,236 ayahs with a data set for the 1441H print, 25 pages started at a different ayah. An earlier check of six pages against their copy had passed only because none of the six was among them. I switched the page data to the 1441H set, and the King Fahd Complex's own data agrees with it on every ayah.</p>
 
       <h3>4. Mushaf pages laid out like my friend's print</h3>
       <p><span class="decision-label">The sources.</span> Showing the pages meant finding a layout the app was allowed to bundle. One provider's terms allowed bundling its fonts, but its line layout could only be kept offline through a sync service that needs an account, the internet and a sync every week, which would undo decision 2. An open font project's own text breaks its lines differently from the print, by another project's count. So the pages use the King Fahd Complex's own Hafs font, whose licence allows free use and distribution unchanged, its text, and an MIT-licensed data set saying which words fall on which line of the 1441H print. Each of the 604 pages has the print's 15 lines with the same words on each line, though not the print's exact letter shapes and spacing.</p>
-      <p><span class="decision-label">The checks.</span> The text and the line data disagreed on the word count in 215 ayahs. Three rules explain all of them: the ۞ quarter mark, the 15 prostration marks, and one ayah written as one word in one source and two in the other. The generator stops on any other difference. The Complex also publishes a Word file of the pages; all 9,046 of its lines match the generated pages except two line breaks, and my friend's copy has them the way the app does. The text was compared with a second source letter by letter and vowel mark by vowel mark: every ayah agrees except one ayah and three words the two sources write differently.</p>
+      <p><span class="decision-label">The checks.</span> Where the text and the line data disagree on word counts, three known rules explain every case, and the generator stops on any other difference. The Complex's own Word file of the pages matches the generated pages line for line except two line breaks, and my friend's copy has those the way the app does. The text was also compared with a second source letter by letter and vowel mark by vowel mark, and the only differences are one ayah and three words the two sources write differently.</p>
       <p><span class="decision-label">The screen.</span> The font is sized so the widest line of the portion's pages fits the screen. Pages turn right to left whatever the phone's language, and only the page on screen and its neighbours are drawn.</p>
 
       <h2>Working with AI coding agents</h2>
@@ -129,18 +129,16 @@
       <ul>
         <li><strong>Every test is proved to fail.</strong> Before a test counts, I break the code it guards and check that exact test fails. For the page generator, that meant 15 deliberately broken copies of the sources, each stopped with its own reason.</li>
         <li><strong>Test data goes through the app's own functions,</strong> such as adding a portion and recording a review, so a test can't pass on data the app could never produce.</li>
-        <li><strong>Decisions are written down first.</strong> Five decision records cover the stack, the schedule, the data, the reminders and backup, and the pages, each with the options turned down. A change to a schedule rule changes its record in the same commit.</li>
+        <li><strong>Decisions are written down first.</strong> Decision records cover the stack, the schedule, the data, the reminders and backup, and the pages, each with the options turned down. A change to a schedule rule changes its record in the same commit.</li>
       </ul>
 
       <h2>Where it stands</h2>
       <p>Version 1.0.0 is on my friend's phone, and they use it every day. It's a signed 50 MB APK with the font and all 604 pages inside, built with every test passing. Before the build I ran it in Expo Go on my own phone, and the pages I'd listed for checking matched their printed copy.</p>
       <p>The Complex's text doesn't state a licence of its own. That's fine for a private build for one person, but a public release would need the Complex's permission first.</p>
       <table class="numbers">
-        <tr><td>28</td><td>commits, over 2 days</td></tr>
-        <tr><td>111</td><td>tests</td></tr>
-        <tr><td>5</td><td>written decision records</td></tr>
-        <tr><td>4,600</td><td>lines of TypeScript and scripts, including tests and excluding generated data</td></tr>
-        <tr><td>6,236</td><td>ayahs checked against a second source</td></tr>
+        <tr><td>25</td><td>pages caught starting at the wrong ayah for my friend's print, and fixed</td></tr>
+        <tr><td>24 → 3</td><td>Android permissions in the release build, before and after</td></tr>
+        <tr><td>6,236</td><td>ayahs checked against a second source, letter by letter</td></tr>
       </table>
     </main>
 
