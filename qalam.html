@@ -145,7 +145,7 @@
       <h2>Working with AI coding agents</h2>
       <p>I build Qalam with AI coding agents. They write a lot of the code, so the system is set up to catch them when they're wrong:</p>
       <ul>
-        <li><strong>Every change runs 18 CI checks,</strong> among them types, unit tests, lint, the database tests, Edge Function tests over real HTTP, dead code, admin code leaking into the storefront, unsafe HTML, and unbounded database reads. One check runs a real browser at phone size, in Arabic and in English, from the home page to a placed cash order, and fails on any button smaller than 44 px.</li>
+        <li><strong>CI runs 18 checks.</strong> Fifteen run on every pull request, among them types, unit tests, lint, dead code, admin code leaking into the storefront, unsafe HTML and unbounded database reads. The database tests, the Edge Function tests over real HTTP and a real-browser journey run whenever the code they cover changes. The browser journey goes from the home page to a placed cash order at phone size, in Arabic and in English, and fails on any button smaller than 44 px.</li>
         <li><strong>Claims about the code are tested.</strong> In an audit I found a comment saying a worker was protected from running twice, sitting on code that protected nothing. Git showed the comment and the code arrived in the same commit: the agent had described something it never wrote. Since then, counts and claims about the code live in scripts and tests rather than in documents, and one check fails if a declared check isn't actually running.</li>
         <li><strong>I found a bug in my own code.</strong> The payment webhook ignored a repeated "paid" event but not a repeated "failed" one. A duplicate failure would have put the stock back twice. I fixed it so any finished payment ignores repeats, added a test that sends the same failure twice, and made it a rule that idempotency covers every payment outcome, failures included.</li>
       </ul>
@@ -155,7 +155,7 @@
       <table class="numbers">
         <tr><td>~200×</td><td>cheaper sign-in codes by email than by SMS</td></tr>
         <tr><td>2 days</td><td>to move the backend from NestJS to Supabase</td></tr>
-        <tr><td>18</td><td>CI checks on every change</td></tr>
+        <tr><td>18</td><td>CI checks, 15 of them on every pull request</td></tr>
       </table>
     </main>
 
