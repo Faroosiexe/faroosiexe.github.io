@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Faris Mohammed Salah · Product engineer</title>
-  <meta name="description" content="Product engineer in Dubai, working in TypeScript, Python and SQL. I decide what's worth building, then build it end to end: an Arabic-first marketplace, a spreadsheet app with owner control, a video clipping pipeline and a Quran revision app.">
+  <title>Faris Mohammed Salah · Full-stack product engineer</title>
+  <meta name="description" content="Full-stack product engineer in Dubai, working in TypeScript, React, Next.js, PostgreSQL and Python. Case studies: an Arabic-first marketplace, a spreadsheet app with reviewed edits, a video clipping pipeline and an offline Quran revision app.">
   <link rel="canonical" href="https://faroosiexe.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Faris Mohammed Salah · Product engineer">
-  <meta property="og:description" content="I decide what's worth building, then build it end to end.">
+  <meta property="og:title" content="Faris Mohammed Salah · Full-stack product engineer">
+  <meta property="og:description" content="Full-stack product engineer in Dubai. I decide what's worth building, then build it end to end.">
   <meta property="og:url" content="https://faroosiexe.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -19,9 +19,9 @@
   <div class="wrap">
     <header class="intro">
       <h1>Faris Mohammed Salah</h1>
-      <p class="role">Product engineer · Dubai, UAE</p>
-      <p>I decide what's worth building, then build it end to end, from the database to the screens people use. I build with AI coding tools, mainly Claude Code, and every project below has automated tests that check what the AI writes. Qalam runs 18 checks on every change.</p>
-      <p>Computer Science graduate (2025), two-time startup co-founder, native in Arabic and English. I'm looking for a product engineer role.</p>
+      <p class="role">Full-stack product engineer in Dubai, UAE</p>
+      <p>I decide what's worth building, then build it across the full stack, from the database and its access rules to the screens people use. I work with AI coding agents, mainly Claude Code, and I'm responsible for what they write, so every project below has automated tests that check it.</p>
+      <p>Computer Science graduate (2025), two-time startup co-founder, native in Arabic and English. I'm looking for a full-stack or product engineer role.</p>
       <ul class="links">
         <li><a href="mailto:farismohammedsalah@gmail.com">farismohammedsalah@gmail.com</a></li>
         <li><a href="https://github.com/Faroosiexe">GitHub</a></li>
@@ -33,9 +33,10 @@
       <table class="skills">
         <tr><th scope="row">Languages</th><td>TypeScript, JavaScript, Python, SQL, C++</td></tr>
         <tr><th scope="row">Frameworks</th><td>Next.js, React, React Native with Expo, NestJS, Tailwind CSS</td></tr>
-        <tr><th scope="row">Backend and data</th><td>Supabase: Postgres with row-level security and database functions, Edge Functions on Deno, pg_cron. SQLite on the phone</td></tr>
+        <tr><th scope="row">Backend and data</th><td>PostgreSQL on Supabase (row-level security, database functions, pg_cron), Edge Functions on Deno, Node.js, SQLite on the phone</td></tr>
         <tr><th scope="row">Infrastructure</th><td>Docker, AWS, Cloudflare, Cloudflare Workers, GitHub Actions</td></tr>
         <tr><th scope="row">Testing</th><td>Vitest, Jest, Playwright, pgTAP, pytest</td></tr>
+        <tr><th scope="row">Localisation</th><td>Arabic and English interfaces, right-to-left layouts</td></tr>
         <tr><th scope="row">AI and media</th><td>Claude Code, faster-whisper on CUDA, ffmpeg</td></tr>
       </table>
 
@@ -43,59 +44,61 @@
 
       <section class="project">
         <h3><a href="qalam.html">Qalam</a></h3>
-        <p class="meta">Co-founder and the only engineer, June 2026 to now. Pre-launch, open to staff only.</p>
-        <p class="stack"><strong>Stack:</strong> TypeScript, SQL, Next.js, React, Tailwind CSS, Supabase (Postgres, Edge Functions), Docker, Playwright, AWS, Cloudflare, GitHub Actions</p>
         <p>An Arabic-first online marketplace for the Sudanese community in the UAE.</p>
+        <p class="meta">Co-founder and the only engineer, since June 2026.</p>
+        <p class="stack"><strong>Stack:</strong> TypeScript, SQL, Next.js, React, Tailwind CSS, Supabase (Postgres, Edge Functions), Docker, Playwright, AWS, Cloudflare, GitHub Actions</p>
         <ul>
-          <li>A checkout that can't place the same order twice, or sell the last item to two buyers at once.</li>
-          <li>Access rules enforced inside the database, with over 1,000 database test assertions.</li>
-          <li>18 automated checks on every change, including a real browser placing a cash order at phone size, in Arabic and in English.</li>
+          <li>An idempotent checkout: a retry can't create a second order, and row locks stop two buyers getting the last item.</li>
+          <li>Access rules enforced in Postgres with row-level security, and over 1,000 pgTAP assertions on the database.</li>
+          <li>18 CI checks on every change, among them one that fails if admin code reaches the storefront, and a Playwright run that places a cash order at phone size, in Arabic and in English.</li>
         </ul>
-        <p class="meta"><a href="qalam.html">Read the case study</a>. Code is private; I can walk you through it.</p>
+        <p class="meta">Pre-launch, open to staff only. <a href="qalam.html">Read the case study</a>. Code is private; I can walk you through it.</p>
       </section>
 
       <section class="project">
         <h3><a href="sijil.html">Sijil</a></h3>
-        <p class="meta">Solo, November 2026 to now. A live demo on made-up data.</p>
+        <p>A spreadsheet app where the owner controls access: each person sees only the tabs they're given, and their edits can wait for the owner's approval, like a pull request.</p>
+        <p class="meta">Solo, since November 2026.</p>
         <p class="stack"><strong>Stack:</strong> TypeScript, SQL, Next.js, React, Supabase (Postgres, row-level security, pg_cron), Docker, Web Workers, Cloudflare Workers, Vitest, pgTAP</p>
-        <p>A spreadsheet app where whoever makes the sheet stays in control: people see only the tabs they're given, and their edits can wait in a draft for the owner's OK.</p>
         <ul>
           <li>Access rules live in Postgres. A tab you aren't given is never sent to your browser, and every rule is tested with a second user's real sign-in.</li>
-          <li>Formatting 20,000 cells took 65 seconds in the first build. It now takes 2 seconds at most.</li>
+          <li>Formatting 20,000 cells went from 65 seconds to 2 seconds at most after I rewrote it as set-based SQL.</li>
         </ul>
-        <p class="meta"><a href="sijil.html">Read the case study</a> or <a href="https://sijil.faris-50b9a8.workers.dev" rel="noopener">try the demo</a> with any Google account. Code is private.</p>
+        <p class="meta">A live demo on sample data. <a href="sijil.html">Read the case study</a> or <a href="https://sijil.faris-50b9a8.workers.dev" rel="noopener">try the demo</a> with any Google account. Code is private.</p>
       </section>
 
       <section class="project">
         <h3><a href="clip-pipeline.html">Clip Pipeline</a></h3>
-        <p class="meta">Solo, two weeks in November 2026. Runs end to end; nothing posted yet.</p>
+        <p>A Python pipeline that runs on one laptop and turns long videos into captioned vertical clips for TikTok and YouTube Shorts. A person approves every clip before it goes anywhere.</p>
+        <p class="meta">Solo, two weeks in November 2026.</p>
         <p class="stack"><strong>Stack:</strong> Python, faster-whisper on CUDA, ffmpeg, yt-dlp, Pillow, Kokoro text-to-speech, pytest, Claude Code</p>
-        <p>A tool that runs on a laptop and turns long videos into captioned vertical clips for TikTok and YouTube Shorts. A person approves every clip before it goes anywhere.</p>
         <ul>
           <li>An LLM picks the moments and writes the hooks, and code checks every pick against the campaign's rules before anything is rendered.</li>
           <li>A 27-minute video transcribed in 40 seconds on a laptop GPU.</li>
           <li>It only downloads from channels the campaign lists, and it has no code that posts anywhere.</li>
         </ul>
-        <p class="meta"><a href="clip-pipeline.html">Read the case study</a>. Code is private.</p>
+        <p class="meta">Runs end to end; nothing posted yet. <a href="clip-pipeline.html">Read the case study</a>. Code is private.</p>
       </section>
 
       <section class="project">
         <h3><a href="tikrar.html">Tikrar</a></h3>
-        <p class="meta">Solo, two days in October 2026. The friend it was built for uses it every day.</p>
+        <p>An offline Android app that schedules Quran revision by spaced repetition, built for a friend who is memorising it.</p>
+        <p class="meta">Solo, two days in October 2026.</p>
         <p class="stack"><strong>Stack:</strong> TypeScript, JavaScript on Node for the data scripts, React Native with Expo, expo-router, SQLite, Reanimated, Jest</p>
-        <p>An Android app that schedules Quran revision by spaced repetition, built for a friend who is memorising it.</p>
         <ul>
           <li>Everything stays on the phone: no server, no account, and no permission to use the internet. Backup is a file the user exports.</li>
-          <li>The Quran data is generated from its sources and never edited by hand. Comparing every ayah with data for the friend's 1441H print showed 25 pages starting at the wrong ayah, so I switched to that data.</li>
+          <li>The Quran data is generated from its sources and never edited by hand. Checking all 6,236 verses against data for my friend's printed edition caught 25 pages that started on the wrong verse, so I switched to that data.</li>
         </ul>
-        <p class="meta"><a href="tikrar.html">Read the case study</a> or <a href="https://github.com/Faroosiexe/tikrar-schedule">read the schedule code</a> on GitHub. The rest of the app is private.</p>
+        <p class="meta">My friend uses it every day. <a href="tikrar.html">Read the case study</a> or <a href="https://github.com/Faroosiexe/tikrar-schedule">read the schedule code</a> on GitHub. The rest of the app is private.</p>
       </section>
 
       <h2>How I work</h2>
       <ul>
-        <li>I write big decisions down before the code starts, along with the options I turned down.</li>
-        <li>When something can be checked automatically, it gets a test or a CI step.</li>
-        <li>The numbers on these pages come from each project's repo, and each page says what isn't built or launched yet.</li>
+        <li>I start from a real user's problem and write the requirements before the code.</li>
+        <li>I write big decisions down as decision records, with the options I turned down.</li>
+        <li>I measure before choosing an approach or optimising code.</li>
+        <li>Anything that can be checked automatically gets a test or a CI check, and a new test only counts once I've seen it fail.</li>
+        <li>I put a working version in front of users early.</li>
       </ul>
 
       <h2>Education</h2>

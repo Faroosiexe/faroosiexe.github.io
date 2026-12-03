@@ -185,6 +185,10 @@ code {
   margin: 0 0 10px;
 }
 
+.project h3 + p {
+  margin: 0 0 4px;
+}
+
 .project .meta:last-child {
   margin-bottom: 0;
 }

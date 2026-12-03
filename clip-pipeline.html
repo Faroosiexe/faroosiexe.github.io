@@ -37,7 +37,7 @@
 
       <h2>The problem</h2>
       <p>Clipping campaigns pay per view for short vertical clips cut from a brand's or a streamer's videos. Doing it by hand means scrubbing hours of footage, cutting, cropping to 9:16, captioning and writing a hook, one clip at a time. That caps how many clips one person can make in a day.</p>
-      <p>The campaigns also have strict rules. You can only use footage the brief authorizes, every clip has to be a real edit rather than a straight re-cut, and the brief sets the length, tags and credits. A rejected clip lowers the clipper's standing on the platform. So the tool had to be fast without breaking any rule that decides whether a clip gets paid.</p>
+      <p>The campaigns also have strict rules. You can only use footage the brief authorises, every clip has to be a real edit rather than a straight re-cut, and the brief sets the length, tags and credits. A rejected clip lowers the clipper's standing on the platform. So the tool had to be fast without breaking any rule that decides whether a clip gets paid.</p>
 
       <h2>How it works</h2>
       <p>Each stage is its own command. It reads the files the previous stage wrote, writes its own, and skips work that's already done, so any stage can be rerun alone.</p>
@@ -90,19 +90,8 @@
           <path class="edge" d="M420 200 L382 200" marker-end="url(#clip-arrow)"/>
           <path class="edge" d="M218 200 L180 200" marker-end="url(#clip-arrow)"/>
         </svg>
-        <figcaption>Eight stages, each its own command. The pipeline ends at the delivery folders, and posting is done by hand.</figcaption>
+        <figcaption>Eight stages. The pipeline stops at the delivery folders.</figcaption>
       </figure>
-      <ol>
-        <li><code>campaigns/&lt;id&gt;.yaml</code> holds one campaign's rules: allowed channels, clip length, platforms, tags.</li>
-        <li><code>ingest</code> downloads the video and its chat, only from allowed channels.</li>
-        <li><code>transcribe</code> gets word timestamps on the GPU.</li>
-        <li><code>score</code> finds candidate windows from loudness, chat, words and scene cuts.</li>
-        <li><code>pick</code> has Claude rank the windows and write the text, then checks every pick.</li>
-        <li><code>render</code> cuts each clip to 9:16 and burns in captions and the hook.</li>
-        <li><code>review</code> is a local page where a person approves or rejects every clip.</li>
-        <li><code>deliver</code> packs approved clips into folders, three a day, with the post text.</li>
-        <li>Posting is done by hand. There's no code for it.</li>
-      </ol>
 
       <h2>Key decisions</h2>
 
@@ -111,13 +100,13 @@
       <p>There's also no posting code at all. Platform APIs keep posts from unaudited apps private, and posting by hand keeps a person responsible for what goes out.</p>
 
       <h3>2. An LLM ranks the clips, and code checks its work</h3>
-      <p>Picking the best moments and writing hooks is judgment work, so Claude does it. But I didn't want model output going straight into a video. The pick stage has two halves:</p>
+      <p>Picking the best moments and writing hooks is judgment work, so Claude does it. But I didn't want model output going straight into a video. The pick stage has three steps:</p>
       <ul>
         <li><code>prepare</code> writes every candidate window, with its transcript lines, to a request file.</li>
         <li>Claude, running in a Claude Code session, chooses about 20 clips and writes a title, an on-screen hook and the post text for each platform.</li>
         <li><code>check</code> validates every pick. Times must stay within 5 seconds of the window they came from, and the length inside the campaign's range. Each post needs 2–5 hashtags plus the required tags and credit. Hooks have to fit the style's word and emoji limits, and no two hooks or captions can repeat. Stock AI phrases, engagement bait and spam hashtags are all rejected.</li>
       </ul>
-      <p>If the check fails, the picks are fixed and checked again before anything is rendered. Running the ranking inside Claude Code instead of through the API also means no API key and no separate cost per call.</p>
+      <p>If the check fails, Claude revises the picks and the check runs again, all before anything is rendered. Running the ranking inside Claude Code instead of through the API also means no API key and no separate cost per call.</p>
 
       <h3>3. Scoring before ranking</h3>
       <p>Before any model gets involved, the score stage finds likely moments from signals that cost almost nothing to compute:</p>
@@ -133,7 +122,7 @@
       <p>The pipeline ends at a review page served only on <code>127.0.0.1</code>. There I can watch each clip, edit its hook, captions or post text (each edit re-renders the clip), and approve or reject it. Only approved clips are copied out. A delivery stage then packs them three a day into folders for whoever posts, each with paste-ready text and a checklist. A clip edited after approval is skipped until it's approved again.</p>
 
       <h3>5. What the AI may and may not do</h3>
-      <p>The AI transcribes speech, chooses moments, picks crops and writes text, and the hook can't claim anything the clip doesn't show. It never makes video, images or music, and it never invents dialogue. Misheard names get fixed through the config. A line nobody can make out is left out of the captions rather than guessed.</p>
+      <p>The AI transcribes speech, chooses moments, picks crops and writes text, and the hook can't claim anything the clip doesn't show. It never makes video, images or music, and it never invents dialogue. I correct misheard names in the config. A line nobody can make out is left out of the captions rather than guessed.</p>
       <p>The one exception is narrated clips, where a local AI voice reads a script over official footage. Every fact in the script needs a source, and the captions come from the script itself rather than from speech recognition.</p>
 
       <h2>Making it fast on a laptop</h2>
@@ -141,10 +130,10 @@
       <ul>
         <li><strong>Transcription:</strong> the 26:48 video took 40.5 seconds, about 40× real time. All six videos took 57 seconds, model loading included.</li>
         <li><strong>Rendering:</strong> 20 clips in under 2 minutes, 4–9 seconds each.</li>
-        <li><strong>Scene detection:</strong> I measured before choosing. Decoding on the CPU at 320 px wide beat the GPU decoder (15 s against 25 s on one trailer) and found the same 53 cuts.</li>
+        <li><strong>Scene detection:</strong> I measured before choosing. Decoding on the CPU at 320 px wide beat the GPU decoder (15 seconds against 25 on one trailer) and found the same 53 cuts.</li>
       </ul>
 
-      <h2>Problems the footage threw at me</h2>
+      <h2>Rendering problems I solved</h2>
       <ul>
         <li><strong>Speech recognition stamps some words seconds early, across a pause.</strong> That would put a caption on screen before anyone spoke. The renderer now moves a stray word up against the rest of its line.</li>
         <li><strong>Trailers are letterboxed,</strong> so a full-frame crop keeps the black bars. The renderer can detect the bars in each clip and crop them first, keeping the largest picture area it sees so a full-frame shot isn't cut. It's on for the meme style; the main style still shows the bars.</li>
@@ -153,9 +142,9 @@
       </ul>
 
       <h2>Where it stands</h2>
-      <p>Every stage is built and has run end to end on official promotional videos. 37 clips are rendered: 5 approved, 2 rejected, 30 waiting for review. Nothing has been posted yet, so there are no views or earnings to report. The streamer path (chat replay and the webcam layout) is tested only against documented formats and a made-up stream, because it needs a real campaign video.</p>
+      <p>Every stage is built and has run end to end on official promotional videos. 37 clips are rendered: 5 approved, 2 rejected, 30 waiting for review. Nothing has been posted yet, so there are no views or earnings to report. The streamer path (chat replay and the webcam layout) is tested only against documented formats and a simulated stream, because it needs a real campaign video.</p>
       <table class="numbers">
-        <tr><td>23</td><td>commits, over 6 days</td></tr>
+        <tr><td>23</td><td>commits, on 6 different days</td></tr>
         <tr><td>2,800</td><td>lines of Python, roughly</td></tr>
         <tr><td>169</td><td>tests</td></tr>
         <tr><td>6</td><td>visual styles, each defined in a config file</td></tr>

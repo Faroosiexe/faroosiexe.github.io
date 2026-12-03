@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sijil case study · Faris Mohammed Salah</title>
-  <meta name="description" content="How I built Sijil, a spreadsheet app where whoever makes the sheet stays in control: drafts that work like pull requests, access rules in Postgres, and the slow parts measured and fixed.">
+  <meta name="description" content="How I built Sijil, a spreadsheet app where the owner controls access: drafts that work like pull requests, access rules in Postgres, and the slow parts measured and fixed.">
   <link rel="canonical" href="https://faroosiexe.github.io/sijil.html">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Sijil case study · Faris Mohammed Salah">
-  <meta property="og:description" content="A spreadsheet app where whoever makes the sheet stays in control.">
+  <meta property="og:description" content="A spreadsheet app where the owner controls access, and edits wait for review like pull requests.">
   <meta property="og:url" content="https://faroosiexe.github.io/sijil.html">
   <meta property="og:image" content="https://faroosiexe.github.io/images/sijil-review.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -23,9 +23,9 @@
     <main id="main">
       <header class="article-head">
         <h1>Sijil</h1>
-        <p class="lead">A spreadsheet app where whoever makes the sheet stays in control. People see only the tabs they're given, their edits can wait in a draft for the owner's OK, and every change can be traced and put back.</p>
+        <p class="lead">A spreadsheet app where the owner controls access. People see only the tabs they're given, their edits can wait in a draft for the owner's approval, and every change is logged and can be reverted.</p>
         <table class="facts">
-          <tr><th scope="row">Role</th><td>Solo: product and engineering</td></tr>
+          <tr><th scope="row">Role</th><td>Solo: product and full-stack engineering</td></tr>
           <tr><th scope="row">When</th><td>November 2026 to now</td></tr>
           <tr><th scope="row">Languages</th><td>TypeScript, SQL</td></tr>
           <tr><th scope="row">Frameworks</th><td>Next.js and React, as a static build</td></tr>
@@ -34,19 +34,19 @@
           <tr><th scope="row">Infrastructure</th><td>Cloudflare Workers for hosting. Docker runs the Supabase stack locally for development, and the weekly backup of the hosted database runs through it</td></tr>
           <tr><th scope="row">Testing</th><td>Vitest, pgTAP</td></tr>
           <tr><th scope="row">AI tools</th><td>Claude Code</td></tr>
-          <tr><th scope="row">Status</th><td>A free demo on made-up data, open to anyone with a Google account. Not launched as a paid product</td></tr>
+          <tr><th scope="row">Status</th><td>A free demo on sample data, open to anyone with a Google account. Not launched as a paid product</td></tr>
           <tr><th scope="row">Try it</th><td><a href="https://sijil.faris-50b9a8.workers.dev" rel="noopener">sijil.faris-50b9a8.workers.dev</a></td></tr>
         </table>
       </header>
 
       <figure class="shot">
-        <a href="images/sijil-review.webp"><img src="images/sijil-review.webp" width="1600" height="956" alt="Sijil's grid showing a made-up sales budget. On the right, the owner reviews a country manager's draft: each change shows the old value crossed out and the new one beside it, with Accept and Reject buttons per cell, per row, and Accept all."></a>
-        <figcaption>The owner reviewing a manager's draft, on made-up data. Each change shows the old value crossed out and the new one beside it. Tap to see it full size.</figcaption>
+        <a href="images/sijil-review.webp"><img src="images/sijil-review.webp" width="1600" height="956" alt="Sijil's grid showing a sample sales budget. On the right, the owner reviews a country manager's draft: each change shows the old value crossed out and the new one beside it, with Accept and Reject buttons per cell, per row, and Accept all."></a>
+        <figcaption>The owner reviewing a manager's draft, on sample data. Each change shows the old value crossed out and the new one beside it. Tap to see it full size.</figcaption>
       </figure>
 
       <h2>The problem</h2>
       <p>It started with something I saw on a warehouse job. A labour contractor kept the worker lists for several areas in one shared Google Sheet. Copies got edited and passed back and forth, they drifted apart, and nobody could be sure which one was right or who had changed what.</p>
-      <p>That's how shared spreadsheets work. Anyone who can edit can change the master the moment they type, and anyone who can open the file sees all of it. Sheets and Excel have protected ranges and version history, but as far as I could find, neither has two things: showing each person only their part, with the rest truly held back, and changes that wait for the owner's yes before they count.</p>
+      <p>That's how shared spreadsheets work. Anyone who can edit can change the master the moment they type, and anyone who can open the file sees all of it. Sheets and Excel have protected ranges and version history, but as far as I could find, neither has two things: showing each person only their part, with the rest truly held back, and changes that wait for the owner's approval before they count.</p>
 
       <h2>Product decisions</h2>
 
@@ -58,9 +58,9 @@
       <p>Nothing gets built until it's a requirement in the product document that I've signed off. Facts about customers in that document are labelled <em>Seen</em>, <em>Pitched</em> or <em>Open</em>, so a guess can't pass for something a customer said. Big technical choices get a written decision record first, with the options I turned down. There are 18 so far.</p>
 
       <h3>Launching as a free demo</h3>
-      <p>The first launch is a demo anyone can try with made-up data. That lets people judge the idea before there's a price on it, and it meant the privacy page and terms had to be written before it opened. They're drafted for an adviser to check.</p>
+      <p>The first launch is a demo anyone can try with sample data. That lets people judge the idea before there's a price on it, and it meant the privacy page and terms had to be written before it opened. They're drafted for an adviser to check.</p>
 
-      <h2>How it's built</h2>
+      <h2>How it works</h2>
       <figure class="diagram">
         <svg viewBox="0 0 760 360" role="img" aria-labelledby="sijil-diagram-title">
           <title id="sijil-diagram-title">Cloudflare Workers serves the static app to the browser. The browser signs in with Google's button and hands the ID token to Supabase. It reads through Postgres's row-level security and writes only through database functions. The owner's browser exports straight to the Google Sheets API.</title>
@@ -77,7 +77,7 @@
           <rect class="node" x="20" y="120" width="240" height="120" rx="6"/>
           <text class="label" x="140" y="158" text-anchor="middle">Your browser</text>
           <text class="sub" x="140" y="180" text-anchor="middle">the static Next.js app</text>
-          <text class="sub" x="140" y="198" text-anchor="middle">formulas worked out here</text>
+          <text class="sub" x="140" y="198" text-anchor="middle">formulas computed here</text>
           <text class="sub" x="140" y="216" text-anchor="middle">files imported in a Web Worker</text>
 
           <rect class="node" x="300" y="20" width="180" height="52" rx="6"/>
@@ -88,7 +88,7 @@
           <text class="label" x="630" y="146" text-anchor="middle">Supabase Postgres</text>
           <text class="sub" x="630" y="168" text-anchor="middle">row-level security</text>
           <text class="sub" x="630" y="186" text-anchor="middle">drafts, merging, history</text>
-          <text class="sub" x="630" y="204" text-anchor="middle">deleting for good (pg_cron)</text>
+          <text class="sub" x="630" y="204" text-anchor="middle">permanent deletes (pg_cron)</text>
           <text class="sub" x="630" y="222" text-anchor="middle">no app server</text>
 
           <rect class="node" x="300" y="290" width="180" height="52" rx="6"/>
@@ -106,21 +106,23 @@
       </figure>
       <p>I chose a modular monolith over microservices. Accepting a change updates the master, closes the draft and writes the history in one database transaction. Split across services, that becomes network calls that can half-fail. Inside, each area has its own tables and functions, and a test fails if one part of the app imports another it shouldn't, so the grid can never reach the database directly.</p>
 
+      <h2>Engineering decisions</h2>
+
       <h3>1. Drafts that work like pull requests</h3>
-      <p>The owner decides, per person, whether their edits go straight in or wait for review. A "review first" editor types into the grid as normal, but the changes go into their draft. The owner sees every draft, including ones nobody has sent yet, and accepts or rejects each cell, each row, or the whole draft at once. Formatting follows the same rule, so an editor's bold and colours wait for the owner's OK too.</p>
+      <p>The owner decides, per person, whether their edits go straight in or wait for review. A "review first" editor types into the grid as normal, but the changes go into their draft. The owner sees every draft, including ones nobody has sent yet, and accepts or rejects each cell, each row, or the whole draft at once. Formatting follows the same rule, so an editor's bold and colours wait for the owner's approval too.</p>
 
       <h3>2. Access rules enforced in Postgres</h3>
       <p>There's no app server. The browser reads only through row-level security and writes only through database functions, and no client can write a table directly. A tab you aren't given is never sent to your browser, so there's nothing hidden on screen to uncover. Every rule is tested with a second user's real sign-in token, and a test checks that the read rules and the write checks agree. Signing out ends the session, so a copied token stops working at sign-out instead of lasting up to an hour.</p>
 
       <h3>3. Formula references, and a regex engine that can't hang the page</h3>
-      <p>Formula references point at row and column IDs rather than positions, so inserting rows never breaks one. Results are worked out in each person's browser from what the read rules gave them, so a formula pointing at a tab you can't see shows a marker and leaks nothing.</p>
+      <p>Formula references point at row and column IDs rather than positions, so inserting rows never breaks one. Results are computed in each person's browser from what the read rules gave them, so a formula pointing at a tab you can't see shows a marker and leaks nothing.</p>
       <p>Before writing the regular expression functions, I measured the browser's own engine: one pattern took 31.6 seconds on 1,000 characters. A formula shouldn't be able to hang the page, so I wrote a matcher of my own that runs in linear time, the way Google's RE2 does. The same pattern on 32,767 characters takes under 2 seconds.</p>
 
       <h3>4. Performance</h3>
       <p>Running the tests on 20,000-cell writes caught three slow spots. Two of them:</p>
       <ul>
-        <li><strong>Import:</strong> one step took 54 seconds for a 20,000-cell column. Postgres plans each query from table statistics, which don't count rows the same call has just written, so it compared every row with every cell. Turning off nested loops for that one statement took it to 0.9 seconds.</li>
-        <li><strong>Formatting:</strong> 20,000 cells took 65 seconds in the first build. I fixed how it built its answer, then rewrote it to run in a few SQL statements over all its cells instead of cell by cell. It now takes 0.9 to 2.0 seconds. To prove the rewrite changed nothing, 2,400 random steps of formats, undos and accepts had to come out the same, line for line, on the old code and the new.</li>
+        <li><strong>Import:</strong> one step took 54 seconds for a 20,000-cell column. Postgres plans each query from table statistics, which don't count rows the same call has just written, so it compared every row with every cell. I turned off nested loops for that one statement, and it dropped to 0.9 seconds.</li>
+        <li><strong>Formatting:</strong> 20,000 cells took 65 seconds in the first build. I fixed how it built its answer, then rewrote it to run in a few SQL statements over all its cells instead of cell by cell. It now takes 0.9 to 2.0 seconds. To prove the rewrite changed nothing, I ran 2,400 random formats, undos and accepts on the old code and the new, and the results had to match line for line.</li>
       </ul>
 
       <h3>5. Import, export and deleting your account</h3>
@@ -131,11 +133,11 @@
       </ul>
 
       <h2>Where it stands</h2>
-      <p>The demo is online and free to try with any Google account, on made-up data. Export to Google Sheets is limited to test users until the Google app is published. Sharing by link is being built now. It isn't launched as a paid product, and I don't yet know what a team would pay for it. Finding that out is the next step.</p>
+      <p>The demo is online and free to try with any Google account, on sample data. Export to Google Sheets is limited to test users until the Google app is published. Sharing by link is being built now. It isn't launched as a paid product, and I don't yet know what a team would pay for it. Finding that out is the next step.</p>
       <table class="numbers">
         <tr><td>105</td><td>commits, on 15 different days</td></tr>
         <tr><td>18</td><td>written decision records</td></tr>
-        <tr><td>850+</td><td>database checks</td></tr>
+        <tr><td>880+</td><td>database test assertions</td></tr>
         <tr><td>500+</td><td>unit tests</td></tr>
         <tr><td>41</td><td>API tests</td></tr>
         <tr><td>15</td><td>performance tests</td></tr>
